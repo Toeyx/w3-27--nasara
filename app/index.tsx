@@ -1,0 +1,66 @@
+import { TouchableOpacity, Text, View, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import { FontAwesome6 } from "@expo/vector-icons";
+
+export default function App() {
+  const router = useRouter();
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.mainTitle}>โปรแกรมคำนวณ</Text>
+      <Text style={styles.subTitle}>เลือกเมนูที่ต้องการ</Text>
+
+      <TouchableOpacity
+        style={styles.menuButton}
+        onPress={() => router.navigate("/kmmile")}
+      >
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuButton}
+        onPress={() => router.navigate("/kmmile")}
+      >
+        <FontAwesome6 name="car" size={20} />
+        <Text style={styles.textButton}>คำนวณกิโลเมตรเป็นไมค์</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f6f6f6",
+    gap: 15,
+  },
+
+  mainTitle: {
+    fontSize: 32,
+    fontWeight: "700",
+  },
+
+  subTitle: {
+    fontSize: 18,
+    color: "#666",
+    marginBottom: 20,
+  },
+
+  menuButton: {
+    width: "90%",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    backgroundColor: "#fcd9d7",
+    borderRadius: 14,
+  },
+
+  textButton: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+});
